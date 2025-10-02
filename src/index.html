@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        @keyframes slideLeftToRight {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes orbit {
+            from {
+                transform: rotate(var(--initial-rotation)) translateX(var(--orbit-radius)) rotate(calc(0deg - var(--initial-rotation)));
+            }
+            to {
+                transform: rotate(calc(360deg + var(--initial-rotation))) translateX(var(--orbit-radius)) rotate(calc(-360deg - var(--initial-rotation)));
+            }
+        }
+        .animate-slide-left-to-right {
+            @apply animate-[slideLeftToRight_1.5s_ease-out_forwards];
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .product-orbit-point {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            --orbit-radius: 300px;
+            animation: orbit var(--animation-duration, 15s) linear infinite;
+            transform: translate(-50%, -50%);
+            transform-origin: 0 0;
+            --initial-rotation: 0deg;
+        }
+        @media (max-width: 768px) {
+            .product-orbit-point {
+                --orbit-radius: 200px;
+            }
+        }
+        .product-orbit-point .group:hover div {
+            transform: rotate(-360deg) !important;
+        }
+        .product-orbit-point:nth-of-type(1) { --initial-rotation: 0.00deg; --animation-duration: 15.0s; }
+        .product-orbit-point:nth-of-type(2) { --initial-rotation: 27.69deg; --animation-duration: 15.5s; }
+        .product-orbit-point:nth-of-type(3) { --initial-rotation: 55.38deg; --animation-duration: 16.0s; }
+        .product-orbit-point:nth-of-type(4) { --initial-rotation: 83.07deg; --animation-duration: 14.5s; }
+        .product-orbit-point:nth-of-type(5) { --initial-rotation: 110.76deg; --animation-duration: 15.2s; }
+        .product-orbit-point:nth-of-type(6) { --initial-rotation: 138.45deg; --animation-duration: 16.5s; }
+        .product-orbit-point:nth-of-type(7) { --initial-rotation: 166.14deg; --animation-duration: 14.0s; }
+        .product-orbit-point:nth-of-type(8) { --initial-rotation: 193.83deg; --animation-duration: 15.8s; }
+        .product-orbit-point:nth-of-type(9) { --initial-rotation: 221.52deg; --animation-duration: 17.0s; }
+        .product-orbit-point:nth-of-type(10) { --initial-rotation: 249.21deg; --animation-duration: 14.8s; }
+        .product-orbit-point:nth-of-type(11) { --initial-rotation: 276.90deg; --animation-duration: 16.2s; }
+        .product-orbit-point:nth-of-type(12) { --initial-rotation: 304.59deg; --animation-duration: 17.5s; }
+        .product-orbit-point:nth-of-type(13) { --initial-rotation: 332.28deg; --animation-duration: 13.5s; }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 text-gray-100 font-roboto">
+    <!-- Navbar -->
+    <header class="bg-gray-900/90 backdrop-blur-sm shadow-[0_4px_12px_rgba(0,0,0,0.4),0_0_20px_rgba(59,130,246,0.2)] sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-3xl font-bold font-orbitron text-blue-400 hover:text-blue-300 transition">IT SHOP</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition font-medium">Home</a>
+                <a href="#products" class="text-gray-300 hover:text-blue-400 transition font-medium">Products</a>
+                <a href="#reviews" class="text-gray-300 hover:text-blue-400 transition font-medium">Reviews</a>
+                <a href="#contact" class="text-gray-300 hover:text-blue-400 transition font-medium">Contact</a>
+            </div>
+            <button class="md:hidden text-gray-300 hover:text-blue-400 focus:outline-none" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900/90 backdrop-blur-sm shadow-[0_4px_12px_rgba(0,0,0,0.4)]">
+            <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
+                <a href="#" class="text-gray-300 hover:text-blue-400 transition font-medium">Home</a>
+                <a href="#products" class="text-gray-300 hover:text-blue-400 transition font-medium">Products</a>
+                <a href="#reviews" class="text-gray-300 hover:text-blue-400 transition font-medium">Reviews</a>
+                <a href="#contact" class="text-gray-300 hover:text-blue-400 transition font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-r from-gray-800 to-blue-900 text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold font-orbitron mb-6 text-blue-300 shadow-[0_0_15px_rgba(59,130,246,0.5)] animate-slide-left-to-right">Welcome to IT SHOP</h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                Explore cutting-edge tech designed to elevate your digital experience with unmatched style and performance.
+            </p>
+            <a href="#products" class="inline-block bg-blue-500 text-white px-8 py-3 rounded-full font-medium hover:bg-blue-600 hover:shadow-[0_0_20px_rgba(59,130,246,0.6)] transition duration-300">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-24 bg-gradient-to-br from-gray-900 to-blue-950 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white relative z-10">
+            <h2 class="text-4xl md:text-5xl font-bold font-orbitron text-center mb-16 text-blue-300 shadow-[0_0_10px_rgba(59,130,246,0.3)]">
+                All Products
+            </h2>
+            <div class="relative flex justify-center items-center h-[500px] md:h-[600px] perspective-1000">
+                <div class="absolute w-20 h-20 bg-gradient-to-br from-blue-700 to-blue-900 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.3)] opacity-75 flex items-center justify-center z-30">
+                    <span class="text-sm font-bold font-orbitron text-blue-300">CORE</span>
+                </div>
+                <div class="absolute w-[400px] h-[400px] md:w-[600px] md:h-[600px] border border-dashed border-blue-500/30 rounded-full z-10"></div>
+                <!-- Product 1 -->
+                <div class="product-orbit-point z-20">
+                    <div class="group relative w-24 h-24 bg-gray-800/90 rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-125 p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="Wireless Headphones" class="w-full h-full object-cover rounded-lg">
+                        <div class="absolute bottom-full mb-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">Wireless Headphones</h4>
+                            <p class="text-xs text-gray-300">Premium noise-cancelling headphones with 30-hour battery life. <strong>Price: $299</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-orbit-point z-20">
+                    <div class="group relative w-20 h-20 bg-gray-800/90 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-135 p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" alt="Smart Watch" class="w-full h-full object-cover rounded-full">
+                        <div class="absolute top-full mt-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">Smart Watch</h4>
+                            <p class="text-xs text-gray-300">Track your fitness and stay connected with style. <strong>Price: $399</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-orbit-point opacity-80 scale-90 z-20">
+                    <div class="group relative w-16 h-16 bg-gray-800/90 rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-[1.5] p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop" alt="Laptop Stand" class="w-full h-full object-cover rounded-lg">
+                        <div class="absolute top-full mt-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">Laptop Stand</h4>
+                            <p class="text-xs text-gray-300">Ergonomic aluminum stand for better posture. <strong>Price: $79</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-orbit-point scale-95 z-20">
+                    <div class="group relative w-16 h-16 bg-gray-800/90 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-125 p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1588423771073-b8903fbb85b5?w=400&h=300&fit=crop" alt="Mechanical Keyboard" class="w-full h-full object-cover rounded-full">
+                        <div class="absolute bottom-full mb-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">Mechanical Keyboard</h4>
+                            <p class="text-xs text-gray-300">RGB backlit keyboard with premium switches. <strong>Price: $149</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 5 -->
+                <div class="product-orbit-point opacity-70 scale-85 z-20">
+                    <div class="group relative w-12 h-12 bg-gray-800/90 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-135 p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=400&h=300&fit=crop" alt="Wireless Mouse" class="w-full h-full object-cover rounded-full">
+                        <div class="absolute bottom-full mb-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">Wireless Mouse</h4>
+                            <p class="text-xs text-gray-300">Precision mouse with ergonomic design. <strong>Price: $59</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 6 -->
+                <div class="product-orbit-point scale-100 z-20">
+                    <div class="group relative w-16 h-16 bg-gray-800/90 rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-125 p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=400&h=300&fit=crop" alt="USB-C Hub" class="w-full h-full object-cover rounded-lg">
+                        <div class="absolute bottom-full mb-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">USB-C Hub</h4>
+                            <p class="text-xs text-gray-300">Multi-port hub with 4K HDMI support. <strong>Price: $89</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 7 -->
+                <div class="product-orbit-point opacity-80 scale-90 z-20">
+                    <div class="group relative w-16 h-16 bg-gray-800/90 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-125 p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1625948515291-69613efd103f?w=400&h=300&fit=crop" alt="Portable Charger" class="w-full h-full object-cover rounded-full">
+                        <div class="absolute top-full mt-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">Portable Charger</h4>
+                            <p class="text-xs text-gray-300">20000mAh power bank with fast charging. <strong>Price: $49</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 8 -->
+                <div class="product-orbit-point scale-95 z-20">
+                    <div class="group relative w-20 h-20 bg-gray-800/90 rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-125 p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=400&h=300&fit=crop" alt="Laptop Backpack" class="w-full h-full object-cover rounded-lg">
+                        <div class="absolute top-full mt-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">Laptop Backpack</h4>
+                            <p class="text-xs text-gray-300">Water-resistant backpack with USB charging port. <strong>Price: $69</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 9 -->
+                <div class="product-orbit-point opacity-60 scale-80 z-20">
+                    <div class="group relative w-10 h-10 bg-gray-800/90 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-[1.8] p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&h=300&fit=crop" alt="Desk Lamp" class="w-full h-full object-cover rounded-full">
+                        <div class="absolute bottom-full mb-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">Desk Lamp</h4>
+                            <p class="text-xs text-gray-300">LED lamp with adjustable brightness and color. <strong>Price: $45</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 10 -->
+                <div class="product-orbit-point opacity-70 scale-80 z-20">
+                    <div class="group relative w-10 h-10 bg-gray-800/90 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-[1.8] p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1516321318427-2600b6a35a7e?w=400&h=300&fit=crop" alt="Smart Key Fob" class="w-full h-full object-cover rounded-full">
+                        <div class="absolute top-full mt-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">Smart Key Fob</h4>
+                            <p class="text-xs text-gray-300">GPS tracking and remote access. <strong>Price: $129</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 11 -->
+                <div class="product-orbit-point opacity-60 scale-80 z-20">
+                    <div class="group relative w-10 h-10 bg-gray-800/90 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-[1.8] p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=300&fit=crop" alt="Pocket Camera" class="w-full h-full object-cover rounded-full">
+                        <div class="absolute top-full mt-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">Pocket Camera</h4>
+                            <p class="text-xs text-gray-300">High-res stills and 4K video. <strong>Price: $499</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 12 -->
+                <div class="product-orbit-point opacity-70 scale-80 z-20">
+                    <div class="group relative w-10 h-10 bg-gray-800/90 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-[1.8] p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=400&h=300&fit=crop" alt="Terra Router" class="w-full h-full object-cover rounded-full">
+                        <div class="absolute bottom-full mb-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">Terra Router</h4>
+                            <p class="text-xs text-gray-300">Mesh Wi-Fi technology, dual band. <strong>Price: $189</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 13 -->
+                <div class="product-orbit-point opacity-50 scale-75 z-20">
+                    <div class="group relative w-8 h-8 bg-gray-800/90 rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_25px_rgba(59,130,246,0.4)] transition-all duration-500 hover:scale-[2.0] p-2 flex items-center justify-center border-2 border-blue-600 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1516043821499-6d9969058366?w=400&h=300&fit=crop" alt="Nano Sensor" class="w-full h-full object-cover rounded-full">
+                        <div class="absolute bottom-full mb-4 bg-gray-800/90 backdrop-blur-sm p-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-48 shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-blue-500/50 z-40">
+                            <h4 class="font-bold text-blue-300 font-orbitron">Nano Sensor</h4>
+                            <p class="text-xs text-gray-300">Micro-motion/temp sensor. <strong>Price: $29</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 to-blue-950 z-0"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(59,130,246,0.3)_0%,_transparent_60%)] opacity-30 z-0"></div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20 bg-gradient-to-r from-gray-800 to-gray-700">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold font-orbitron text-blue-300 mb-6 shadow-[0_0_10px_rgba(59,130,246,0.3)]">Customer Reviews</h2>
+                <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                    Hear from our satisfied customers about their IT SHOP experience.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Review 1 -->
+                <div class="bg-gray-800/80 backdrop-blur-sm rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] p-6 flex flex-col items-center text-center">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Sarah Johnson" class="w-20 h-20 rounded-full mb-4 shadow-[0_0_10px_rgba(59,130,246,0.3)]">
+                    <h3 class="text-lg font-semibold font-orbitron text-blue-300">Jorina Mojumdar</h3>
+                    <div class="text-yellow-400 mb-2">★★★★★</div>
+                    <p class="text-gray-400">"Amazing quality products! The wireless headphones exceeded my expectations. Great customer service too."</p>
+                </div>
+                <!-- Review 2 -->
+                <div class="bg-gray-800/80 backdrop-blur-sm rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] p-6 flex flex-col items-center text-center">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Michael Chen" class="w-20 h-20 rounded-full mb-4 shadow-[0_0_10px_rgba(59,130,246,0.3)]">
+                    <h3 class="text-lg font-semibold font-orbitron text-blue-300">shahadat islam</h3>
+                    <div class="text-yellow-400 mb-2">★★★★★</div>
+                    <p class="text-gray-400">"Fast delivery and excellent packaging. The smart watch is exactly what I needed for my daily workouts."</p>
+                </div>
+                <!-- Review 3 -->
+                <div class="bg-gray-800/80 backdrop-blur-sm rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] p-6 flex flex-col items-center text-center">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="Emily Rodriguez" class="w-20 h-20 rounded-full mb-4 shadow-[0_0_10px_rgba(59,130,246,0.3)]">
+                    <h3 class="text-lg font-semibold font-orbitron text-blue-300">Nadia Akhter</h3>
+                    <div class="text-yellow-400 mb-2">★★★★☆</div>
+                    <p class="text-gray-400">"Great selection of tech products. The mechanical keyboard feels premium and the RGB lighting is beautiful."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold font-orbitron text-blue-300 mb-6 shadow-[0_0_10px_rgba(59,130,246,0.3)]">Contact Us</h2>
+                <p class="text-lg text-gray-400 max-w-3xl mx-auto">Reach out for any inquiries or support. We're here to help!</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- Contact Info -->
+                <div class="bg-gray-800/80 backdrop-blur-sm rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] p-6">
+                    <h3 class="text-xl font-semibold font-orbitron text-blue-300 mb-4">Get in Touch</h3>
+                    <p class="text-gray-400 mb-2"><i class="fas fa-map-marker-alt mr-2 text-blue-400"></i> 123 Tech Ave, chottogram, Bangladesh</p>
+                    <p class="text-gray-400 mb-2"><i class="fas fa-envelope mr-2 text-blue-400"></i> support@ITSHOP.com</p>
+                    <p class="text-gray-400 mb-2"><i class="fas fa-phone mr-2 text-blue-400"></i> 01913005291</p>
+                </div>
+                <!-- Contact Form -->
+                <div class="bg-gray-800/80 backdrop-blur-sm rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.5),0_0_15px_rgba(59,130,246,0.2)] p-6">
+                    <form class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300">Name</label>
+                            <input type="text" id="name" class="mt-1 block w-full rounded-md border-gray-600 bg-gray-900 text-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50 p-2" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300">Email</label>
+                            <input type="email" id="email" class="mt-1 block w-full rounded-md border-gray-600 bg-gray-900 text-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50 p-2" placeholder="Your Email">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300">Message</label>
+                            <textarea id="message" rows="4" class="mt-1 block w-full rounded-md border-gray-600 bg-gray-900 text-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50 p-2" placeholder="Your Message"></textarea>
+                        </div>
+                        <button type="submit" class="bg-blue-500 text-white px-6 py-2 rounded-full font-medium hover:bg-blue-600 hover:shadow-[0_0_15px_rgba(59,130,246,0.5)] transition">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold font-orbitron mb-6 text-blue-300 shadow-[0_0_10px_rgba(59,130,246,0.3)]">Join Our Newsletter</h2>
+            <p class="text-lg text-gray-300 mb-8 max-w-3xl mx-auto">
+                Stay ahead with the latest tech updates and exclusive offers!
+            </p>
+            <form class="max-w-md mx-auto flex space-x-2">
+                <input type="email" placeholder="Enter your email" class="flex-1 rounded-full border-gray-600 bg-gray-900 text-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50 p-3">
+                <button type="submit" class="bg-blue-500 text-white px-6 py-3 rounded-full font-medium hover:bg-blue-600 hover:shadow-[0_0_15px_rgba(59,130,246,0.5)] transition">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="text-lg font-semibold font-orbitron text-blue-300 mb-4">IT SHOP</h3>
+                    <p class="text-gray-400">W E L C O M E</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold font-orbitron text-blue-300 mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-blue-400 transition">Home</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-blue-400 transition">Products</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-blue-400 transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold font-orbitron text-blue-300 mb-4">Follow Us</h3>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-blue-400 hover:shadow-[0_0_10px_rgba(59,130,246,0.3)] transition"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400 hover:shadow-[0_0_10px_rgba(59,130,246,0.3)] transition"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400 hover:shadow-[0_0_10px_rgba(59,130,246,0.3)] transition"><i class="fab fa-instagram text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
